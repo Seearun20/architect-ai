@@ -7,6 +7,10 @@ app = FastAPI(
 )
 
 
+from app.api.repositories import router as repository_router
+
+app.include_router(repository_router)
+
 @app.get("/")
 def root():
     return {
